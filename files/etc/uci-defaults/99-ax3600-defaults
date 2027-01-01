@@ -129,7 +129,7 @@ for s in $(uci -q show wireless 2>/dev/null | sed -n "s/^wireless\.\([^.=]*\)=wi
                 continue
             fi
             done_5g=1
-            # 160MHz on the main 5G radio, unless it is relaying (STA on
+            # 80MHz on the main 5G radio (user choice 2027-01-02), unless relaying (STA on
             # the same radio pins channel/width to the upstream AP).
             has_sta=0
             for sec in $(uci -q show wireless | sed -n "s/^wireless\.\([^.=]*\)=wifi-iface/\1/p"); do
@@ -137,7 +137,7 @@ for s in $(uci -q show wireless 2>/dev/null | sed -n "s/^wireless\.\([^.=]*\)=wi
                     has_sta=1
                 fi
             done
-            [ "$has_sta" = "0" ] && uci -q set "wireless.$dev.htmode=HE160"
+            [ "$has_sta" = "0" ] && uci -q set "wireless.$dev.htmode=HE80"
             ;;
         *) continue ;;
     esac
