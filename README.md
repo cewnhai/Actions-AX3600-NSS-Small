@@ -12,7 +12,7 @@
 - 设备：`xiaomi_ax3600-stock`（stock / custom U-Boot layout，读 MIBIB 分区表）
 - NSS：ECM、PPPoE、VLAN、Bridge、2.4G/5G WiFi offload
 - 插件：只留 OpenClash（内置内核）、OpenList2、ddnsto、
-  文件管理器 luci-app-filemanager、任务设置 taskplan、TTYD（免密）；
+  任务设置 taskplan、TTYD（免密）；
   主题只留猫点饭（Argon/vantage/bootstrap 为瘦身去掉）
 - 默认 LAN：`192.168.5.1`，root 空密码
 - WiFi：SSID `十三幺`（2.4G + 5G，无密码），IoT 射频（QCA9887）默认关闭
@@ -31,7 +31,7 @@
 
 ## 瘦身清单（小存储版与大分区版的差别）
 
-- 插件只留 OpenClash（内核保留内置）、OpenList2、ddnsto、文件管理器、
+- 插件只留 OpenClash（内核保留内置）、OpenList2、ddnsto、
   任务设置、TTYD；主题只留猫点饭
 - 去掉 IoT 射频驱动/固件（本来就禁用）、PCI 版 ath11k、10G PHY、
   磁盘工具与 ext4/f2fs/vfat 文件系统（USB 在设备定义里本来就关着）、
