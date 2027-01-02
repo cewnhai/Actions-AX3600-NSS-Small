@@ -44,7 +44,6 @@ uci -q set firewall.@defaults[0].flow_offloading='0'
 uci -q set firewall.@defaults[0].flow_offloading_hw='0'
 uci -q commit firewall
 
-fi
 # Packet steering across the 4 cores + IRQ balancing
 uci -q set network.@globals[0].packet_steering='1'
 uci -q commit network
@@ -52,12 +51,12 @@ uci -q get irqbalance.@irqbalance[0] >/dev/null 2>&1 || uci add irqbalance irqba
 uci -q set irqbalance.@irqbalance[0].enabled='1'
 uci -q commit irqbalance
 
-
 # OpenClash TUN mode (keep fake-ip/redir-host flavour)
 case "$(uci -q get openclash.config.en_mode)" in
     fake-ip) uci -q set openclash.config.en_mode='fake-ip-tun'; uci -q commit openclash ;;
     redir-host) uci -q set openclash.config.en_mode='redir-host-tun'; uci -q commit openclash ;;
 esac
+fi
 
 # CPU governor: performance at every boot via rc.local (guarded append)
 if ! grep -q 'scaling_governor' /etc/rc.local 2>/dev/null; then
@@ -137,7 +136,7 @@ for s in $(uci -q show wireless 2>/dev/null | sed -n "s/^wireless\.\([^.=]*\)=wi
                     has_sta=1
                 fi
             done
-            [ "$has_sta" = "0" ] && uci -q set "wireless.$dev.htmode=HE80"
+            [ "$FIRST" = "1" ] && [ "$has_sta" = "0" ] && uci -q set "wireless.$dev.htmode=HE80"
             ;;
         *) continue ;;
     esac
